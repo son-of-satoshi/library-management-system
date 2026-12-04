@@ -5,70 +5,70 @@ export declare class BookingsService {
     constructor(prisma: PrismaService);
     create(userId: number, dto: CreateBookingDto): Promise<{
         space: {
+            name: string;
             createdAt: Date;
             updatedAt: Date;
             id: number;
-            name: string;
             capacity: number;
             location: string | null;
             isAvailable: boolean;
         };
     } & {
-        status: import(".prisma/client").$Enums.BookingStatus;
         createdAt: Date;
         updatedAt: Date;
         id: number;
+        status: import(".prisma/client").$Enums.BookingStatus;
         userId: number;
+        spaceId: number;
         date: Date;
         startTime: string;
         endTime: string;
-        spaceId: number;
     }>;
     findAllForUser(userId: number): Promise<({
         space: {
+            name: string;
             createdAt: Date;
             updatedAt: Date;
             id: number;
-            name: string;
             capacity: number;
             location: string | null;
             isAvailable: boolean;
         };
     } & {
-        status: import(".prisma/client").$Enums.BookingStatus;
         createdAt: Date;
         updatedAt: Date;
         id: number;
+        status: import(".prisma/client").$Enums.BookingStatus;
         userId: number;
+        spaceId: number;
         date: Date;
         startTime: string;
         endTime: string;
-        spaceId: number;
     })[]>;
     findAllForAdmin(): Promise<({
         user: {
-            id: number;
-            name: string;
             email: string;
+            name: string;
+            id: number;
         };
         space: {
+            name: string;
             createdAt: Date;
             updatedAt: Date;
             id: number;
-            name: string;
             capacity: number;
             location: string | null;
             isAvailable: boolean;
         };
     } & {
-        status: import(".prisma/client").$Enums.BookingStatus;
         createdAt: Date;
         updatedAt: Date;
         id: number;
+        status: import(".prisma/client").$Enums.BookingStatus;
         userId: number;
+        spaceId: number;
         date: Date;
         startTime: string;
         endTime: string;
-        spaceId: number;
     })[]>;
 }

@@ -4,7 +4,6 @@ const client_1 = require("@prisma/client");
 const prisma = new client_1.PrismaClient();
 async function main() {
     console.log('🌱 Starting database seeding...');
-    await prisma.review.deleteMany();
     await prisma.book.deleteMany();
     await prisma.genre.deleteMany();
     await prisma.user.deleteMany();
@@ -56,17 +55,6 @@ async function main() {
     ];
     for (const book of booksData) {
         await prisma.book.create({ data: book });
-    }
-    const sampleBook = await prisma.book.findFirst();
-    if (sampleBook) {
-        await prisma.review.create({
-            data: {
-                rating: 5,
-                comment: 'An absolute masterpiece! Highly recommended.',
-                bookId: sampleBook.id,
-                userId: patronUser.id,
-            },
-        });
     }
     console.log('✅ Seeding completed successfully!');
 }

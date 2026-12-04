@@ -4,6 +4,9 @@ export declare class BorrowRequestsController {
     private readonly borrowRequestsService;
     constructor(borrowRequestsService: BorrowRequestsService);
     create(req: any, dto: CreateBorrowRequestDto): Promise<{
+        createdAt: Date;
+        updatedAt: Date;
+        id: number;
         bookTitle: string;
         bookAuthor: string;
         status: import(".prisma/client").$Enums.BorrowStatus;
@@ -11,13 +14,13 @@ export declare class BorrowRequestsController {
         dueDate: Date | null;
         returnDate: Date | null;
         fineAmount: number;
-        createdAt: Date;
-        updatedAt: Date;
-        id: number;
         userId: number;
         bookId: number;
     }>;
     findMine(req: any): Promise<{
+        createdAt: Date;
+        updatedAt: Date;
+        id: number;
         bookTitle: string;
         bookAuthor: string;
         status: import(".prisma/client").$Enums.BorrowStatus;
@@ -25,17 +28,14 @@ export declare class BorrowRequestsController {
         dueDate: Date | null;
         returnDate: Date | null;
         fineAmount: number;
-        createdAt: Date;
-        updatedAt: Date;
-        id: number;
         userId: number;
         bookId: number;
     }[]>;
     findAllAdmin(): Promise<({
         user: {
-            id: number;
-            name: string;
             email: string;
+            name: string;
+            id: number;
         };
         book: {
             id: number;
@@ -43,6 +43,9 @@ export declare class BorrowRequestsController {
             author: string;
         };
     } & {
+        createdAt: Date;
+        updatedAt: Date;
+        id: number;
         bookTitle: string;
         bookAuthor: string;
         status: import(".prisma/client").$Enums.BorrowStatus;
@@ -50,13 +53,13 @@ export declare class BorrowRequestsController {
         dueDate: Date | null;
         returnDate: Date | null;
         fineAmount: number;
-        createdAt: Date;
-        updatedAt: Date;
-        id: number;
         userId: number;
         bookId: number;
     })[]>;
     updateStatus(id: number, dto: UpdateBorrowRequestStatusDto): Promise<{
+        createdAt: Date;
+        updatedAt: Date;
+        id: number;
         bookTitle: string;
         bookAuthor: string;
         status: import(".prisma/client").$Enums.BorrowStatus;
@@ -64,9 +67,6 @@ export declare class BorrowRequestsController {
         dueDate: Date | null;
         returnDate: Date | null;
         fineAmount: number;
-        createdAt: Date;
-        updatedAt: Date;
-        id: number;
         userId: number;
         bookId: number;
     }>;
