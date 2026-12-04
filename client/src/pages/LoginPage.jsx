@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useReadingList } from "../context/ReadingListContext";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_URL || "http://localhost:3000";
@@ -13,6 +14,7 @@ export default function LoginPage() {
 
   const navigate = useNavigate();
   const location = useLocation();
+  const { mergeReadingList } = useReadingList();
   const redirectTo = location.state?.from?.pathname || "/";
 
   async function handleSubmit(e) {
@@ -43,6 +45,17 @@ export default function LoginPage() {
       }
 
       localStorage.setItem(TOKEN_KEY, token);
+
+      try {
+        const guestListRaw = localStorage.getItem("reading_list");
+        const guestList = guestListRaw ? JSON.parse(guestListRaw) : [];
+        if (Array.isArray(guestList) && guestList.length > 0) {
+          mergeReadingList(guestList);
+        }
+      } catch {
+        // Ignore malformed localStorage data during merge
+      }
+
       navigate(redirectTo, { replace: true });
     } catch {
       setError("Unable to reach the authentication server.");

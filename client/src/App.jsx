@@ -2,35 +2,30 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { ReadingListProvider } from "./context/ReadingListContext";
+import HomePage from "./pages/HomePage";
+import BookDetail from "./pages/BookDetail";
 import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import SpaceBookingPage from "./pages/SpaceBookingPage";
 
-function HomePlaceholder() {
-  return (
-    <main>
-      <h1>Library Management System</h1>
-      <p>Browse books, manage your reading list, or book a study space.</p>
-    </main>
-  );
-}
-
-function ReadingListPlaceholder() {
+function ReadingListPage() {
   return (
     <main>
       <h1>Reading List</h1>
+      <p>Manage your saved books here.</p>
     </main>
   );
 }
 
 export default function App() {
   return (
-    <ReadingListProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <ReadingListProvider>
         <Navbar />
         <Routes>
-          <Route path="/" element={<HomePlaceholder />} />
-          <Route path="/reading-list" element={<ReadingListPlaceholder />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/books/:id" element={<BookDetail />} />
+          <Route path="/reading-list" element={<ReadingListPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route
@@ -42,7 +37,7 @@ export default function App() {
             }
           />
         </Routes>
-      </BrowserRouter>
-    </ReadingListProvider>
+      </ReadingListProvider>
+    </BrowserRouter>
   );
 }
