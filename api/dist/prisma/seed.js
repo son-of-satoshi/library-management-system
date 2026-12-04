@@ -12,6 +12,7 @@ async function main() {
         data: {
             email: 'librarian@library.com',
             name: 'Chief Librarian',
+            password: 'passowrd123',
             role: 'LIBRARIAN',
         },
     });
@@ -19,6 +20,7 @@ async function main() {
         data: {
             email: 'patron@student.com',
             name: 'Kiptoo Brian',
+            password: 'password123',
             role: 'PATRON',
         },
     });
