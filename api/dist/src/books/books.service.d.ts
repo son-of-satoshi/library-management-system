@@ -8,31 +8,21 @@ export declare class BooksService {
         createdAt: Date;
         updatedAt: Date;
         id: number;
+        isbn: string | null;
         title: string;
         author: string;
-        isbn: string;
-        totalCopies: number;
-        availableCopies: number;
-        genreId: number;
+        copies: number;
     }, never, import("@prisma/client/runtime/library").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
     findAll(genreId?: string, search?: string, page?: string, limit?: string): Promise<{
-        data: ({
-            genre: {
-                name: string;
-                id: number;
-                slug: string;
-            };
-        } & {
+        data: {
             createdAt: Date;
             updatedAt: Date;
             id: number;
+            isbn: string | null;
             title: string;
             author: string;
-            isbn: string;
-            totalCopies: number;
-            availableCopies: number;
-            genreId: number;
-        })[];
+            copies: number;
+        }[];
         meta: {
             total: number;
             page: number;
@@ -40,42 +30,30 @@ export declare class BooksService {
         };
     }>;
     findOne(id: number): import(".prisma/client").Prisma.Prisma__BookClient<{
-        genre: {
-            name: string;
-            id: number;
-            slug: string;
-        };
-    } & {
         createdAt: Date;
         updatedAt: Date;
         id: number;
+        isbn: string | null;
         title: string;
         author: string;
-        isbn: string;
-        totalCopies: number;
-        availableCopies: number;
-        genreId: number;
+        copies: number;
     }, null, import("@prisma/client/runtime/library").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
     update(id: number, updateBookDto: UpdateBookDto): import(".prisma/client").Prisma.Prisma__BookClient<{
         createdAt: Date;
         updatedAt: Date;
         id: number;
+        isbn: string | null;
         title: string;
         author: string;
-        isbn: string;
-        totalCopies: number;
-        availableCopies: number;
-        genreId: number;
+        copies: number;
     }, never, import("@prisma/client/runtime/library").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
     remove(id: number): import(".prisma/client").Prisma.Prisma__BookClient<{
         createdAt: Date;
         updatedAt: Date;
         id: number;
+        isbn: string | null;
         title: string;
         author: string;
-        isbn: string;
-        totalCopies: number;
-        availableCopies: number;
-        genreId: number;
+        copies: number;
     }, never, import("@prisma/client/runtime/library").DefaultArgs, import(".prisma/client").Prisma.PrismaClientOptions>;
 }
